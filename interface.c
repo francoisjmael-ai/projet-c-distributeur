@@ -2,6 +2,9 @@
 #include <stdlib.h>
 //#include "interface.h"
 
+void poubelle(void) {
+    while (getchar() != '\n');
+}
 int main(void) {
 printf("     ***************************\n");
 printf("      - BIENVENUE A STARGOY - \n");
@@ -16,7 +19,11 @@ printf("        5.Expresso.........0,70€\n");
 printf("        6.Chocolat.........1,20€\n\n");
 int num;
 do {printf("     Entrez votre choix (numéro) : \n"); 
-scanf("%d", &num); }
+if (scanf("%d", &num) !=1) {
+num=0;
+poubelle (); }
+
+}
 while (num<1 || num>6);
 
 switch (num) {
