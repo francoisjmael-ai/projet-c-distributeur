@@ -7,49 +7,68 @@ void poubelle(void) {
 }
 int main(void) {
 printf("     ***************************\n");
-printf("      - BIENVENUE A STARGOY - \n");
+printf("     -BIENVENUE A STARGOYCOFFEE- \n");
 printf("     ***************************\n");
-printf("         faites votre choix !\n\n\n");
-printf("        1.Capri-goy........1,30€\n");
-printf("        2.Orangigoy........2,50€\n");
-printf("        3.Cocaco-Goy.......3,10€\n\n");
+printf("         faites votre choix !\n\n");
+
+printf("        1.Thé citron.......1,10€\n");
+printf("        2.Potage...........1,80€\n\n");
 printf("                  ***\n\n");
-printf("        4.Cappuccino.......0,80€\n");
-printf("        5.Expresso.........0,70€\n");
-printf("        6.Chocolat.........1,20€\n\n");
+printf("        3.Cappuccino.......0,80€\n");
+printf("        4.Expresso.........0,70€\n");
+printf("        5.Chocolat.........1,20€\n\n");
 int num;
+int prix=0;
 do {printf("     Entrez votre choix (numéro) : \n"); 
 if (scanf("%d", &num) !=1) {
 num=0;
 poubelle (); }
-
 }
-while (num<1 || num>6);
+
+while (num<1 || num>5);
 
 switch (num) {
 case 1:
-printf("Capri-goy : 1,30€\n");
+prix=110;
+printf("Thé citron : 1,10€\n");
 break;
 case 2:
-printf("Orangigoy : 2,50€\n");
+prix=180;
+printf("Potage : 1,80€\n");
 break;
 case 3:
-printf("Cocaco-Goy : 3,10€\n");
-break;
-case 4:
+prix=80;
 printf("Cappuccino : 0,80€\n");
 break;
-case 5:
+case 4:
+prix=70;
 printf("Expresso : 0,70€\n");
 break;
-case 6:
+case 5:
+prix=120;
 printf("Chocolat : 1,20€\n");
 break;
 } 
-// manque le systeme si on utilise des lettres pour rep
+printf ("Veuillez payer en centimes !\n");
+int piece=0;
+int reste = prix;
+
+while (reste>0) {
+scanf("%d", &piece);
+reste=reste-piece;
+printf("reste à payer : %d\n : ", reste);
+
+num=0;
+poubelle (); 
+}
+printf("Merci de votre achat, à bientot !!!");
 
 
 
-return 0; 
+
+
+
+
+return 0;
 }
  
