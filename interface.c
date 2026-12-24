@@ -54,12 +54,18 @@ int piece=0;
 int reste = prix;
 
 while (reste>0) {
-scanf("%d", &piece);
+
+if (scanf("%d", &piece) != 1) {
+piece=0;
+poubelle();
+}
+if (piece==5 || piece==10 || piece==20 || piece==50 || piece==100 ||piece==200) {
 reste=reste-piece;
 printf("reste à payer : %d\n : ", reste);
-
-num=0;
-poubelle (); 
+}
+else {
+printf("Cette pièce n'existe pas...\n");
+}       
 }
 printf("Merci de votre achat, à bientot !!!");
 
