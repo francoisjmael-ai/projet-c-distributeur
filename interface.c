@@ -67,9 +67,17 @@ else {
 printf("Cette pièce n'existe pas...\n");
 }       
 }
-printf("Merci de votre achat, à bientot !!!");
 
-
+int Remboursement;
+if (reste<0) {
+printf("Remboursement en cours...\n");
+Remboursement= -reste;
+printf ("Monnaie rendue : %d centimes\n", Remboursement);
+}
+else {
+printf("Merci de votre achat !\n aux moins vous cassez pas les couilles avec\n le remboursement!!\n");
+}
+printf (" à bientot !\n");
 
 
 
