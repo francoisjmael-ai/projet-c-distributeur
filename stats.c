@@ -1,6 +1,27 @@
 #include <stdio.h>
 #include "stats.h"
 
+
+
+
+// Fonctions privees : visibles seulement dans ce fichier. //
+
+static int jour_valide(int jour)
+{
+    return jour >= 0 && jour < NB_JOURS;
+}
+
+static int boisson_valide(int boisson)
+{
+    return boisson >= 0 && boisson < NB_BOISSONS;
+}
+
+
+
+
+
+
+
                             //Fonction qui initialise les statistiques//
 
 void stats_initialiser(Statistiques *stats)                        //Variables pour parcourir le tableau
@@ -13,4 +34,41 @@ void stats_initialiser(Statistiques *stats)                        //Variables p
         }
     }
 }
+
+
+                            // enregistrer les stats // 
+
+int stats_enregistrer_vente(Statistiques *stats, int jour, int boisson)
+{
+    if (!jour_valide(jour) || !boisson_valide(boisson)) {
+        return 0;
+    }
+    stats->ventes[jour][boisson]++;
+    return 1;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
