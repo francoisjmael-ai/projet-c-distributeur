@@ -17,7 +17,11 @@ static int boisson_valide(int boisson)
 }
 
 
-
+                        // Affiche 120 sous la forme "1,20 EUR". //
+static void afficher_montant(int centimes)
+{
+    printf("%d,%02d EUR", centimes / 100, centimes % 100);
+}
 
 
 
@@ -77,7 +81,25 @@ int stats_recettes_jour(const Statistiques *stats, int jour, const int prix[])
     return recettes;
 }
 
+void stats_afficher_bilan_jour(const Statistiques *stats, int jour,
+                               const int prix[], const char *noms[])
+{
+    int boisson;
 
+    if (!jour_valide(jour)) {
+        printf("Jour invalide.\n");
+        return;
+    }
+    printf("=== Bilan du jour %d ===\n", jour + 1);
+    for (boisson = 0; boisson < NB_BOISSONS; boisson++) {
+        printf("%-12s : %3d vendu(s)\n", noms[boisson],
+               stats->ventes[jour][boisson]);
+    }
+    printf("Total : %d boisson(s), recettes : ",
+           stats_nb_boissons_jour(stats, jour));
+    afficher_montant(stats_recettes_jour(stats, jour, prix));
+    printf("\n");
+}
 
 
 
