@@ -49,7 +49,33 @@ int stats_enregistrer_vente(Statistiques *stats, int jour, int boisson)
 
 
 
+int stats_nb_boissons_jour(const Statistiques *stats, int jour)
+{
+    int boisson;
+    int total = 0;
 
+    if (!jour_valide(jour)) {
+        return -1;
+    }
+    for (boisson = 0; boisson < NB_BOISSONS; boisson++) {
+        total += stats->ventes[jour][boisson];
+    }
+    return total;
+}
+
+int stats_recettes_jour(const Statistiques *stats, int jour, const int prix[])
+{
+    int boisson;
+    int recettes = 0;
+
+    if (!jour_valide(jour)) {
+        return -1;
+    }
+    for (boisson = 0; boisson < NB_BOISSONS; boisson++) {
+        recettes += stats->ventes[jour][boisson] * prix[boisson];
+    }
+    return recettes;
+}
 
 
 
