@@ -81,6 +81,33 @@ int stats_recettes_jour(const Statistiques *stats, int jour, const int prix[])
     return recettes;
 }
 
+
+int stats_nb_boissons_semaine(const Statistiques *stats)
+{
+    int jour;
+    int total = 0;
+
+    for (jour = 0; jour < NB_JOURS; jour++) {
+        total += stats_nb_boissons_jour(stats, jour);
+    }
+    return total;
+}
+
+int stats_recettes_semaine(const Statistiques *stats, const int prix[])
+{
+    int jour;
+    int recettes = 0;
+
+    for (jour = 0; jour < NB_JOURS; jour++) {
+        recettes += stats_recettes_jour(stats, jour, prix);
+    }
+    return recettes;
+}
+
+
+
+
+
 void stats_afficher_bilan_jour(const Statistiques *stats, int jour,
                                const int prix[], const char *noms[])
 {
