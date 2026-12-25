@@ -109,9 +109,9 @@ void stats_afficher_bilan_semaine(const Statistiques *stats,
     int total_boisson;
 
     printf("=== Bilan de la semaine ===\n");
-    for (boisson = 0; boisson < NB_BOISSONS; boisson++) {
-        total_boisson = 0;
-        for (jour = 0; jour < NB_JOURS; jour++) {
+    for (boisson = 0; boisson < NB_BOISSONS; boisson++) {                         //On a une boucle for à l'intérieur d'une autre boucle for.
+        total_boisson = 0;                                                        //   - La première boucle choisit une boisson.
+        for (jour = 0; jour < NB_JOURS; jour++) {                                 //    - La deuxième boucle parcourt les 7 jours pour cette boisson.
             total_boisson += stats->ventes[jour][boisson];
         }
         printf("%-12s : %3d vendu(s)\n", noms[boisson], total_boisson);
