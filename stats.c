@@ -101,8 +101,26 @@ void stats_afficher_bilan_jour(const Statistiques *stats, int jour,
     printf("\n");
 }
 
+            //stats : affichage du bilan de la semaine//
+void stats_afficher_bilan_semaine(const Statistiques *stats,
+                                  const int prix[], const char *noms[])
+{
+    int jour, boisson;
+    int total_boisson;
 
-
+    printf("=== Bilan de la semaine ===\n");
+    for (boisson = 0; boisson < NB_BOISSONS; boisson++) {
+        total_boisson = 0;
+        for (jour = 0; jour < NB_JOURS; jour++) {
+            total_boisson += stats->ventes[jour][boisson];
+        }
+        printf("%-12s : %3d vendu(s)\n", noms[boisson], total_boisson);
+    }
+    printf("Total : %d boisson(s), recettes : ",
+           stats_nb_boissons_semaine(stats));
+    afficher_montant(stats_recettes_semaine(stats, prix));
+    printf("\n");
+}
 
 
 
