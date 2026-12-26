@@ -12,7 +12,7 @@ Un distributeur de boissons chaudes en C qui tourne en boucle (seul le propriét
 | Nouredine BEN HADJ SALEM | Chef de projet (planning, réunions) | 2. Boissons |
 | Maël FRANCOIS-JACOB | Responsable des envois (seul à déposer) | 3. Interface |
 | Milan MASCHIO | Membre | 1. Caisse |
-| Anthonin DECOMBLE | Membre | 4. Statistiques |
+| Antonin DECOMBLE | Membre | 4. Statistiques |
 
 ## Modules
 
