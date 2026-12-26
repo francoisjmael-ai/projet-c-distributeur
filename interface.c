@@ -1,11 +1,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 //#include "interface.h"
+#include "stats.h"
 
 void poubelle(void) {
     while (getchar() != '\n');
 }
 int main(void) {
+Statistiques stats;
+stats_initialiser(&stats);
+while (1) {
 printf("     ***************************\n");
 printf("     -BIENVENUE A STARGOYCOFFEE- \n");
 printf("     ***************************\n");
@@ -17,6 +21,7 @@ printf("                  ***\n\n");
 printf("        3.Cappuccino.......0,80€\n");
 printf("        4.Expresso.........0,70€\n");
 printf("        5.Chocolat.........1,20€\n\n");
+
 int num;
 int prix=0;
 do {printf("     Entrez votre choix (numéro) : \n"); 
@@ -25,7 +30,10 @@ num=0;
 poubelle (); }
 }
 
-while (num<1 || num>5);
+while ((num<1 || num>5) && num!=9);
+if (num==9) {
+break;
+}
 
 switch (num) {
 case 1:
@@ -69,7 +77,8 @@ else {
 printf("Cette pièce n'existe pas...\n");
 }       
 }
-
+stats_enregistrer_vente(&stats, 0, num - 1);
+printf("Ventes du jour : %d\n", stats_nb_boissons_jour(&stats, 0));
 int Remboursement;
 if (reste<0) {
 printf("Remboursement en cours...\n");
@@ -80,6 +89,7 @@ else {
 printf("Merci de votre achat !\n");
 }
 printf ("à bientot !\n");
+}
 
 
 
