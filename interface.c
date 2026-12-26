@@ -20,7 +20,7 @@ printf("        5.Chocolat.........1,20€\n\n");
 int num;
 int prix=0;
 do {printf("     Entrez votre choix (numéro) : \n"); 
-if (scanf("%d", &num) !=1) {
+if (scanf("%d", &num) !=1 || getchar() !='\n') {
 num=0;
 poubelle (); }
 }
@@ -61,7 +61,9 @@ poubelle();
 }
 if (piece==5 || piece==10 || piece==20 || piece==50 || piece==100 ||piece==200) {
 reste=reste-piece;
+if (reste>0) {
 printf("reste à payer : %d\n : ", reste);
+}
 }
 else {
 printf("Cette pièce n'existe pas...\n");
@@ -75,9 +77,9 @@ Remboursement= -reste;
 printf ("Monnaie rendue : %d centimes\n", Remboursement);
 }
 else {
-printf("Merci de votre achat !\n aux moins vous cassez pas les couilles avec\n le remboursement!!\n");
+printf("Merci de votre achat !\n");
 }
-printf (" à bientot !\n");
+printf ("à bientot !\n");
 
 
 
