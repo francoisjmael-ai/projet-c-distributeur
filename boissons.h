@@ -1,19 +1,25 @@
 // Module 2 : Boissons
 // Responsable : Nouredine BEN HADJ SALEM
 
+#ifndef BOISSONS_H
+#define BOISSONS_H
+
 #define NB_BOISSONS 5    // il y a 5 boissons
 
-// prix[i]  : le prix de la boisson i, en centimes
-// stock[i] : le nombre de boissons i restantes
+// Une boisson : un nom, un prix et un stock
+typedef struct
+{
+    char nom[20];
+    int prix;     // en centimes : 70 = 0,70 EUR
+    int stock;    // nombre de boissons restantes
+} Boisson;
 
 // Fonctions du module
+void boissons_init_catalogue(Boisson catalogue[]);
+void boissons_afficher_menu(Boisson catalogue[], int taille);
+int boisson_disponible(Boisson catalogue[], int taille, int choix);
+void boissons_retirer_stock(Boisson catalogue[], int taille, int choix);
+void boissons_approvisionner(Boisson catalogue[], int taille, int choix, int quantite);
+void boissons_afficher_stocks(Boisson catalogue[], int taille);
 
-void initialiserPrix(int prix[]);
-void saisirStocks(int stock[], int taille);
-void afficherNom(int choix);
-void afficherMenu(int prix[], int stock[], int taille);
-int boissonDisponible(int stock[], int taille, int choix);
-int prixBoisson(int prix[], int choix);
-void servirBoisson(int stock[], int choix);
-void approvisionnerBoisson(int stock[], int choix, int quantite);
-void afficherStocks(int stock[], int taille);
+#endif
