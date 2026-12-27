@@ -13,11 +13,11 @@ void boissons_init_catalogue(Boisson catalogue[])
     Boisson the = {"The citron", 110, 0};
     Boisson potage = {"Potage", 180, 0};
 
-    catalogue[0] = cappuccino;
-    catalogue[1] = expresso;
-    catalogue[2] = chocolat;
-    catalogue[3] = the;
-    catalogue[4] = potage;
+    catalogue[0] = the;
+    catalogue[1] = potage;
+    catalogue[2] = cappuccino;
+    catalogue[3] = expresso;
+    catalogue[4] = chocolat;
 }
 
 // Affiche le menu avec les prix
