@@ -2,6 +2,7 @@
 #include <stdlib.h>
 //#include "interface.h"
 #include "stats.h"
+#include "boissons.h"
 
 void poubelle(void) {
     while (getchar() != '\n');
@@ -9,7 +10,18 @@ void poubelle(void) {
 int main(void) {
 Statistiques stats;
 stats_initialiser(&stats);
+Boisson catalogue[NB_BOISSONS];
+boissons_init_catalogue(catalogue);
+for (int i = 1; i <= NB_BOISSONS; i++) {
+boissons_approvisionner(catalogue, NB_BOISSONS, i, 2);
+}
+
 while (1) {
+printf("\n         ===== STOCKS =====\n");
+for (int i = 0; i < NB_BOISSONS; i++) {
+printf("          %-12s : %d\n", catalogue[i].nom, catalogue[i].stock);
+}
+printf("\n");
 printf("     ***************************\n");
 printf("     -BIENVENUE A STARGOYCOFFEE- \n");
 printf("     ***************************\n");
@@ -35,6 +47,10 @@ if (num==9) {
 break;
 }
 
+if (boisson_disponible(catalogue, NB_BOISSONS, num) == 0) {
+printf("Désolé, cette boisson est épuisée !\n");
+continue;
+}
 switch (num) {
 case 1:
 prix=110;
@@ -78,6 +94,8 @@ printf("Cette pièce n'existe pas...\n");
 }       
 }
 stats_enregistrer_vente(&stats, 0, num - 1);
+boissons_retirer_stock(catalogue, NB_BOISSONS, num);
+printf("Stock restant : %d\n", catalogue[num - 1].stock);
 printf("Ventes du jour : %d\n", stats_nb_boissons_jour(&stats, 0));
 int Remboursement;
 if (reste<0) {
