@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c99
-OBJ =interface.o stats.o boissons.o
+OBJ=interface.o stats.o boissons.o caisse.o
 EXEC = distributeur
 
 all: $(EXEC)

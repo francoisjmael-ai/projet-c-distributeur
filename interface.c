@@ -3,6 +3,7 @@
 //#include "interface.h"
 #include "stats.h"
 #include "boissons.h"
+#include "caisse.h"
 
 void poubelle(void) {
     while (getchar() != '\n');
@@ -16,6 +17,11 @@ for (int i = 1; i <= NB_BOISSONS; i++) {
 boissons_approvisionner(catalogue, NB_BOISSONS, i, 2);
 }
 
+Caisse caisse;
+for (int i = 0; i < NB_PIECES; i++) {
+caisse.nb[i] = 5;
+}
+afficher_caisse(&caisse);
 while (1) {
 printf("\n         ===== STOCKS =====\n");
 for (int i = 0; i < NB_BOISSONS; i++) {
@@ -85,6 +91,7 @@ poubelle();
 }
 if (piece==5 || piece==10 || piece==20 || piece==50 || piece==100 ||piece==200) {
 reste=reste-piece;
+ajouter_piece(&caisse, piece);
 if (reste>0) {
 printf("reste à payer : %d\n : ", reste);
 }
