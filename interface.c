@@ -82,6 +82,7 @@ break;
 printf ("Veuillez payer en centimes !\n");
 int piece=0;
 int reste = prix;
+Caisse avant = caisse;
 
 while (reste>0) {
 
@@ -100,6 +101,13 @@ else {
 printf("Cette pièce n'existe pas...\n");
 }       
 }
+int rendu[NB_PIECES];
+if (calculer_rendu(&caisse, -reste, rendu) == 0) {
+printf("Rendu impossible, on vous rembourse %d centimes\n", prix - reste);
+caisse = avant;
+continue;
+}
+retirer_pieces(&caisse, rendu);
 stats_enregistrer_vente(&stats, 0, num - 1);
 boissons_retirer_stock(catalogue, NB_BOISSONS, num);
 printf("Stock restant : %d\n", catalogue[num - 1].stock);
@@ -109,6 +117,11 @@ if (reste<0) {
 printf("Remboursement en cours...\n");
 Remboursement= -reste;
 printf ("Monnaie rendue : %d centimes\n", Remboursement);
+for (int i = 0; i < NB_PIECES; i++) {
+if (rendu[i] > 0) {
+printf("  %d x %d centimes\n", rendu[i], valeur_piece(i));
+}
+}
 }
 else {
 printf("Merci de votre achat !\n");
